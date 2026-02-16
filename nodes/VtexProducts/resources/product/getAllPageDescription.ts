@@ -1,17 +1,17 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-const showOnlyForHotsiteGetAllPage = {
-	operation: ['getAllPageHotsites'],
-	resource: ['hotsite'],
+const showOnlyForProductGetAllPage = {
+	operation: ['getAllPageProducts'],
+	resource: ['product'],
 };
 
-export const hotsiteGetAllPageDescription: INodeProperties[] = [
+export const productGetAllPageDescription: INodeProperties[] = [
 	{
 		displayName: 'Records Per Page',
 		name: 'recordsPerPage',
 		type: 'number',
 		displayOptions: {
-			show: showOnlyForHotsiteGetAllPage,
+			show: showOnlyForProductGetAllPage,
 		},
 		typeOptions: {
 			minValue: 1,

@@ -1,17 +1,15 @@
 {
-	"name": "@gsbenevides2/n8n-nodes-wake-commerce",
-	"version": "1.1.0",
-	"description": "n8n community node for Wake Commerce (formerly Tray Commerce) API integration",
+	"name": "@gsbenevides2/n8n-nodes-vtex-commerce-plataform",
+	"version": "1.0.0",
+	"description": "n8n community node for VTEX Commerce Catalog API integration",
 	"license": "MIT",
-	"homepage": "https://github.com/gsbenevides2/n8n-nodes-wake-commerce",
+	"homepage": "https://github.com/gsbenevides2/n8n-nodes-vtex-commerce-plataform",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
-		"wake-commerce",
-		"tray-commerce",
+		"vtex-commerce",
 		"ecommerce",
 		"products",
-		"hotsites",
 		"store"
 	],
 	"author": {
@@ -20,7 +18,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/gsbenevides2/n8n-nodes-wake-commerce.git"
+		"url": "https://github.com/gsbenevides2/n8n-nodes-vtex-commerce-plataform.git"
 	},
 	"publishConfig": {
 		"registry": "https://npm.pkg.github.com"
@@ -39,10 +37,11 @@
 		"n8nNodesApiVersion": 1,
 		"strict": true,
 		"credentials": [
-			"dist/credentials/WakeCommerceApi.credentials.js"
+			"dist/credentials/VtexCommerceApi.credentials.js",
+			"dist/credentials/VtexCookieAuthApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/WakeProducts/WakeProducts.node.js"
+			"dist/nodes/VtexProducts/VtexProducts.node.js"
 		]
 	},
 	"devDependencies": {

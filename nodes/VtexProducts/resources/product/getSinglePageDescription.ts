@@ -1,17 +1,17 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-const showOnlyForHotsiteGetSinglePage = {
-	operation: ['getSinglePageHotsites'],
-	resource: ['hotsite'],
+const showOnlyForProductGetSinglePage = {
+	operation: ['getSinglePageProducts'],
+	resource: ['product'],
 };
 
-export const hotsiteGetSinglePageDescription: INodeProperties[] = [
+export const productGetSinglePageDescription: INodeProperties[] = [
 	{
 		displayName: 'Limit',
 		name: 'limit',
 		type: 'number',
 		displayOptions: {
-			show: showOnlyForHotsiteGetSinglePage,
+			show: showOnlyForProductGetSinglePage,
 		},
 		typeOptions: {
 			minValue: 1,
@@ -25,7 +25,7 @@ export const hotsiteGetSinglePageDescription: INodeProperties[] = [
 		name: 'page',
 		type: 'number',
 		displayOptions: {
-			show: showOnlyForHotsiteGetSinglePage,
+			show: showOnlyForProductGetSinglePage,
 		},
 		typeOptions: {
 			minValue: 1,

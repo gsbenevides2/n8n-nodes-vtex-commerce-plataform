@@ -7,40 +7,38 @@ import {
 } from 'n8n-workflow';
 import { productDescription } from './resources/product';
 import { categoryDescription } from './resources/category';
-import { storeDescription } from './resources/store';
-import { hotsiteDescription } from './resources/hotsite';
 import { getAllPageProducts } from './operations/products/getAllPageProducts';
 import { getSinglePageProducts } from './operations/products/getSinglePageProducts';
 import { getAllCategories } from './operations/categories/getAllCategories';
-import { getStore } from './operations/store/getStore';
-import { getAllPageHotsites } from './operations/hotsites/getAllPageHotsites';
-import { getSinglePageHotsites } from './operations/hotsites/getSinglePageHotsites';
 
-export class WakeProducts implements INodeType {
+export class VtexProducts implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Wake Products',
-		name: 'wakeProducts',
-		icon: {
-			light: 'file:../../icons/wake-commerce-preto.svg',
-			dark: 'file:../../icons/wake-commerce-branco.svg',
-		},
+		displayName: 'VTEX Products',
+		name: 'vtexProducts',
+		icon: 'file:../../icons/vtex.svg',
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Interact with Wake Commerce Products API',
+		description: 'Interact with VTEX Commerce Platform Products API',
 		defaults: {
-			name: 'Wake Products',
+			name: 'VTEX Products',
 		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
-				name: 'wakeCommerceApi',
-				required: true,
+				name: 'vtexCommerceApi',
+				displayName: 'X-VTEX-API-AppKey/AppToken',
+				required: false,
+			},
+			{
+				name: 'vtexCookieAuthApi',
+				displayName: 'Cookie Authentication',
+				required: false,
 			},
 		],
 		requestDefaults: {
-			baseURL: 'https://api.fbits.net',
+			baseURL: '=https://{{$credentials.accountName}}.vtexcommercestable.com.br',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -58,24 +56,14 @@ export class WakeProducts implements INodeType {
 						value: 'category',
 					},
 					{
-						name: 'Hotsite',
-						value: 'hotsite',
-					},
-					{
 						name: 'Product',
 						value: 'product',
-					},
-					{
-						name: 'Store',
-						value: 'store',
 					},
 				],
 				default: 'product',
 			},
 			...categoryDescription,
-			...hotsiteDescription,
 			...productDescription,
-			...storeDescription,
 		],
 		usableAsTool: true,
 	};
@@ -90,21 +78,7 @@ export class WakeProducts implements INodeType {
 			return await getAllCategories(this);
 		}
 
-		// Handle store operations
-		if (resource === 'store' && operation === 'get') {
-			return await getStore(this);
-		}
-
-		// Handle hotsite operations
-		if (resource === 'hotsite' && operation === 'getAllPageHotsites') {
-			return await getAllPageHotsites(this);
-		}
-
-		if (resource === 'hotsite' && operation === 'getSinglePageHotsites') {
-			return await getSinglePageHotsites(this);
-		}
-
-		// Handle custom operations with pagination logic
+		// Handle product operations
 		if (resource === 'product' && operation === 'getAllPageProducts') {
 			return await getAllPageProducts(this);
 		}
